@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Index & Stock Dashboard</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; padding: 0; background: #f4f7fb; color: #1b2130; }
+    .page { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    header { margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 2.2rem; }
+    p.subtitle { margin: 8px 0 0; color: #555; }
+    section { margin-top: 28px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: #fff; }
+    th, td { padding: 12px 14px; border: 1px solid #d8dee7; text-align: left; }
+    th { background: #eef3fb; color: #172a4d; }
+    tr:nth-child(even) { background: #fbfcfe; }
+    .positive { color: #0b7a3f; }
+    .negative { color: #c41d2c; }
+    .note { font-size: 0.95rem; color: #555; margin-top: 8px; }
+    .footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid #d8dee7; color: #6b7382; }
+    .buy-signal { background-color: #d4edda !important; }
+    .sell-signal { background-color: #f8d7da !important; }
+    .buy-badge { background-color: #28a745; color: white; padding: 3px 8px; border-radius: 3px; font-weight: bold; }
+    .sell-badge { background-color: #dc3545; color: white; padding: 3px 8px; border-radius: 3px; font-weight: bold; }
+    @media (max-width: 768px) {
+      body { padding: 12px; }
+      .page { padding: 0; }
+      table, th, td { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>India Index & Stock Dashboard</h1>
+      <p class="subtitle">Live reference for Nifty indices and your selected stocks.</p>
+      <p class="note">Last updated: 2026-12-26 09:16:34 UTC</p>
+    </header>
+
+    <section>
+      <h2>Indices</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Index</th>
+            <th>Last</th>
+            <th>52W High</th>
+            <th>52W Low</th>
+            <th>Down from 52W High</th>
+            <th>Up from 52W Low</th>
+            <th>Market Change</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>NIFTY 50</td>
+            <td>25280.4</td>
+            <td>26373.2</td>
+            <td>22179.9</td>
+            <td class="negative">4.14%</td>
+            <td class="positive">13.98%</td>
+            <td class="negative">-0.96%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY NEXT 50</td>
+            <td>71616.1</td>
+            <td>75000.4</td>
+            <td>59896.1</td>
+            <td class="negative">4.51%</td>
+            <td class="positive">19.57%</td>
+            <td class="negative">-0.88%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY MIDCAP 150</td>
+            <td>22295.55</td>
+            <td>23647.5</td>
+            <td>19218.0</td>
+            <td class="negative">5.72%</td>
+            <td class="positive">16.01%</td>
+            <td class="negative">-0.92%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY SMALLCAP 100 (closest available)</td>
+            <td>19742.8</td>
+            <td>20187.8</td>
+            <td>14986.0</td>
+            <td class="negative">2.2%</td>
+            <td class="positive">31.74%</td>
+            <td class="negative">-0.45%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY BANK</td>
+            <td>62977.1</td>
+            <td>65193.4</td>
+            <td>49954.85</td>
+            <td class="negative">3.4%</td>
+            <td class="positive">26.07%</td>
+            <td class="negative">-0.02%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY IT</td>
+            <td>31582.5</td>
+            <td>40301.4</td>
+            <td>25699.1</td>
+            <td class="negative">21.63%</td>
+            <td class="positive">22.89%</td>
+            <td class="negative">-2.38%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY 100</td>
+            <td>26117.85</td>
+            <td>27014.25</td>
+            <td>22720.45</td>
+            <td class="negative">3.32%</td>
+            <td class="positive">14.95%</td>
+            <td class="negative">-0.95%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY FINANCIAL SERVICES</td>
+            <td>28273.35</td>
+            <td>29168.8</td>
+            <td>23373.95</td>
+            <td class="negative">3.07%</td>
+            <td class="positive">20.96%</td>
+            <td class="negative">-0.37%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY SMALLCAP 250</td>
+            <td>17874.45</td>
+            <td>18551.0</td>
+            <td>14143.45</td>
+            <td class="negative">3.65%</td>
+            <td class="positive">26.38%</td>
+            <td class="negative">-0.54%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY MIDSMALLCAP 400</td>
+            <td>20703.7</td>
+            <td>21770.3</td>
+            <td>17390.85</td>
+            <td class="negative">4.9%</td>
+            <td class="positive">19.05%</td>
+            <td class="negative">-0.78%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY COMMODITIES</td>
+            <td>9009.85</td>
+            <td>10569.65</td>
+            <td>8665.65</td>
+            <td class="negative">14.76%</td>
+            <td class="positive">3.97%</td>
+            <td class="negative">-0.33%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY FMCG</td>
+            <td>47574.65</td>
+            <td>55559.05</td>
+            <td>42006.0</td>
+            <td class="negative">14.37%</td>
+            <td class="positive">13.26%</td>
+            <td class="negative">-2.09%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY PHARMA</td>
+            <td>31476.7</td>
+            <td>31769.55</td>
+            <td>21149.9</td>
+            <td class="negative">0.92%</td>
+            <td class="positive">48.83%</td>
+            <td class="negative">-0.55%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY AUTO</td>
+            <td>27921.15</td>
+            <td>29865.5</td>
+            <td>23560.1</td>
+            <td class="negative">6.51%</td>
+            <td class="positive">18.51%</td>
+            <td class="negative">-1.63%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY METAL</td>
+            <td>11410.95</td>
+            <td>13931.35</td>
+            <td>10741.8</td>
+            <td class="negative">18.09%</td>
+            <td class="positive">6.23%</td>
+            <td class="negative">-0.2%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY ENERGY</td>
+            <td>36057.3</td>
+            <td>41828.55</td>
+            <td>32890.3</td>
+            <td class="negative">13.8%</td>
+            <td class="positive">9.63%</td>
+            <td class="negative">-0.42%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY INFRASTRUCTURE</td>
+            <td>9126.8</td>
+            <td>9792.6</td>
+            <td>8425.35</td>
+            <td class="negative">6.8%</td>
+            <td class="positive">8.33%</td>
+            <td class="negative">-1.11%</td>
+          </tr>
+          
+          <tr>
+            <td>NIFTY REALTY</td>
+            <td>915.75</td>
+            <td>1003.55</td>
+            <td>638.65</td>
+            <td class="negative">8.75%</td>
+            <td class="positive">43.39%</td>
+            <td class="negative">-1.94%</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Stock watchlist and ETFs</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Name</th>
+            <th>Last</th>
+            <th>52W High</th>
+            <th>52W Low</th>
+            <th>Down from 52W High</th>
+            <th>Up from 52W Low</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>RELIANCE.NS</td>
+            <td>RELIANCE INDUSTRIES LTD</td>
+            <td>1228.8</td>
+            <td>1611.8</td>
+            <td>1152.2</td>
+            <td class="negative">23.76%</td>
+            <td class="positive">6.65%</td>
+          </tr>
+          
+          <tr>
+            <td>TCS.NS</td>
+            <td>TATA CONSULTANCY SERV LT</td>
+            <td>2474.9</td>
+            <td>3350.0</td>
+            <td>1976.8</td>
+            <td class="negative">26.12%</td>
+            <td class="positive">25.2%</td>
+          </tr>
+          
+          <tr>
+            <td>INFY.NS</td>
+            <td>INFOSYS LIMITED</td>
+            <td>1083.5</td>
+            <td>1728.0</td>
+            <td>980.4</td>
+            <td class="negative">37.3%</td>
+            <td class="positive">10.52%</td>
+          </tr>
+          
+          <tr>
+            <td>NTPC.NS</td>
+            <td>NTPC LTD</td>
+            <td>316.2</td>
+            <td>414.4</td>
+            <td>292.05</td>
+            <td class="negative">23.7%</td>
+            <td class="positive">8.27%</td>
+          </tr>
+          
+          <tr>
+            <td>GOLDBEES.NS</td>
+            <td>Nippon India ETF - Gold BeES (ETF)</td>
+            <td>102.81</td>
+            <td>148.14</td>
+            <td>99.88</td>
+            <td class="negative">30.6%</td>
+            <td class="positive">2.93%</td>
+          </tr>
+          
+          <tr>
+            <td>SILVERBEES.NS</td>
+            <td>Nippon India ETF - Silver BeES (ETF)</td>
+            <td>141.05</td>
+            <td>360.0</td>
+            <td>136.25</td>
+            <td class="negative">60.82%</td>
+            <td class="positive">3.52%</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>🟢 Buy Signals (Near 52W Low - NIFTY 50 Stocks, ETFs, Indices)</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Signal</th>
+            <th>Type</th>
+            <th>Symbol</th>
+            <th>Name</th>
+            <th>Current Price</th>
+            <th>52W Low</th>
+            <th>% Up from Low</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr class="buy-signal">
+            <td><span class="buy-badge">BUY</span></td>
+            <td>Stock</td>
+            <td>COALINDIA.NS</td>
+            <td>COAL INDIA LTD</td>
+            <td>383.0</td>
+            <td>380.05</td>
+            <td class="positive">0.78%</td>
+          </tr>
+          
+          <tr class="buy-signal">
+            <td><span class="buy-badge">BUY</span></td>
+            <td>Stock</td>
+            <td>TATASTEEL.NS</td>
+            <td>TATA STEEL LIMITED</td>
+            <td>158.41</td>
+            <td>156.7</td>
+            <td class="positive">1.09%</td>
+          </tr>
+          
+          <tr class="buy-signal">
+            <td><span class="buy-badge">BUY</span></td>
+            <td>Stock</td>
+            <td>ONGC.NS</td>
+            <td>OIL AND NATURAL GAS CORP.</td>
+            <td>216.54</td>
+            <td>214.18</td>
+            <td class="positive">1.1%</td>
+          </tr>
+          
+          <tr class="buy-signal">
+            <td><span class="buy-badge">BUY</span></td>
+            <td>ETF</td>
+            <td>GOLDBEES.NS</td>
+            <td>Nippon India ETF - Gold BeES (ETF)</td>
+            <td>102.81</td>
+            <td>99.88</td>
+            <td class="positive">2.93%</td>
+          </tr>
+          
+          <tr class="buy-signal">
+            <td><span class="buy-badge">BUY</span></td>
+            <td>ETF</td>
+            <td>SILVERBEES.NS</td>
+            <td>Nippon India ETF - Silver BeES (ETF)</td>
+            <td>141.05</td>
+            <td>136.25</td>
+            <td class="positive">3.52%</td>
+          </tr>
+          
+          <tr class="buy-signal">
+            <td><span class="buy-badge">BUY</span></td>
+            <td>Index</td>
+            <td>NIFTY COMMODITIES</td>
+            <td>NIFTY COMMODITIES</td>
+            <td>9009.85</td>
+            <td>8665.65</td>
+            <td class="positive">3.97%</td>
+          </tr>
+          
+          <tr class="buy-signal">
+            <td><span class="buy-badge">BUY</span></td>
+            <td>Index</td>
+            <td>NIFTY METAL</td>
+            <td>NIFTY METAL</td>
+            <td>11410.95</td>
+            <td>10741.8</td>
+            <td class="positive">6.23%</td>
+          </tr>
+          
+          <tr class="buy-signal">
+            <td><span class="buy-badge">BUY</span></td>
+            <td>Stock</td>
+            <td>RELIANCE.NS</td>
+            <td>RELIANCE INDUSTRIES LTD</td>
+            <td>1228.8</td>
+            <td>1152.2</td>
+            <td class="positive">6.65%</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+
+    <section>
+      <h2>🔴 Sell Signals (Near 52W High - NIFTY 50 Stocks, ETFs, Indices)</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Signal</th>
+            <th>Type</th>
+            <th>Symbol</th>
+            <th>Name</th>
+            <th>Current Price</th>
+            <th>52W High</th>
+            <th>% Down from High</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Index</td>
+            <td>NIFTY PHARMA</td>
+            <td>NIFTY PHARMA</td>
+            <td>31476.7</td>
+            <td>31769.55</td>
+            <td class="negative">0.92%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Index</td>
+            <td>NIFTY SMALLCAP 100</td>
+            <td>NIFTY SMALLCAP 100 (closest available)</td>
+            <td>19742.8</td>
+            <td>20187.8</td>
+            <td class="negative">2.2%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Stock</td>
+            <td>EICHERMOT.NS</td>
+            <td>EICHER MOTORS LTD</td>
+            <td>8335.0</td>
+            <td>8530.0</td>
+            <td class="negative">2.29%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Stock</td>
+            <td>SUNPHARMA.NS</td>
+            <td>SUN PHARMACEUTICAL IND L</td>
+            <td>2130.5</td>
+            <td>2182.2</td>
+            <td class="negative">2.37%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Stock</td>
+            <td>AUROPHARMA.NS</td>
+            <td>AUROBINDO PHARMA LTD</td>
+            <td>1928.5</td>
+            <td>1978.0</td>
+            <td class="negative">2.5%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Index</td>
+            <td>NIFTY FINANCIAL SERVICES</td>
+            <td>NIFTY FINANCIAL SERVICES</td>
+            <td>28273.35</td>
+            <td>29168.8</td>
+            <td class="negative">3.07%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Stock</td>
+            <td>ICICIBANK.NS</td>
+            <td>ICICI BANK LTD.</td>
+            <td>1630.0</td>
+            <td>1685.1</td>
+            <td class="negative">3.27%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Index</td>
+            <td>NIFTY 100</td>
+            <td>NIFTY 100</td>
+            <td>26117.85</td>
+            <td>27014.25</td>
+            <td class="negative">3.32%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Index</td>
+            <td>NIFTY BANK</td>
+            <td>NIFTY BANK</td>
+            <td>62977.1</td>
+            <td>65193.4</td>
+            <td class="negative">3.4%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Index</td>
+            <td>NIFTY SMALLCAP 250</td>
+            <td>NIFTY SMALLCAP 250</td>
+            <td>17874.45</td>
+            <td>18551.0</td>
+            <td class="negative">3.65%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Stock</td>
+            <td>CIPLA.NS</td>
+            <td>CIPLA LTD</td>
+            <td>1536.6</td>
+            <td>1594.9</td>
+            <td class="negative">3.66%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Index</td>
+            <td>NIFTY 50</td>
+            <td>NIFTY 50</td>
+            <td>25280.4</td>
+            <td>26373.2</td>
+            <td class="negative">4.14%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Stock</td>
+            <td>JSWSTEEL.NS</td>
+            <td>JSW STEEL LIMITED</td>
+            <td>1309.4</td>
+            <td>1370.0</td>
+            <td class="negative">4.42%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Stock</td>
+            <td>DLF.NS</td>
+            <td>DLF LIMITED</td>
+            <td>779.2</td>
+            <td>816.0</td>
+            <td class="negative">4.51%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Index</td>
+            <td>NIFTY NEXT 50</td>
+            <td>NIFTY NEXT 50</td>
+            <td>71616.1</td>
+            <td>75000.4</td>
+            <td class="negative">4.51%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Index</td>
+            <td>NIFTY MIDSMALLCAP 400</td>
+            <td>NIFTY MIDSMALLCAP 400</td>
+            <td>20703.7</td>
+            <td>21770.3</td>
+            <td class="negative">4.9%</td>
+          </tr>
+          
+          <tr class="sell-signal">
+            <td><span class="sell-badge">SELL</span></td>
+            <td>Stock</td>
+            <td>LT.NS</td>
+            <td>LARSEN & TOUBRO LTD.</td>
+            <td>4220.0</td>
+            <td>4440.0</td>
+            <td class="negative">4.95%</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+
+    <div class="footer">
+      <p>Generated by <code>fetch_dashboard.py</code>. Update <code>INDICES</code> and <code>STOCKS</code> in the script to track new symbols.</p>
+    </div>
+  </div>
+</body>
+</html>
